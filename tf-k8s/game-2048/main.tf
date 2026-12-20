@@ -15,16 +15,16 @@ resource "kubernetes_ingress_class_v1" "alb" {
   }
 }
 
-resource "kubernetes_namespace" "game_2048" {
+resource "kubernetes_namespace_v1" "game_2048" {
   metadata {
     name = "game-2048"
   }
 }
 
-resource "kubernetes_deployment" "deployment_2048" {
+resource "kubernetes_deployment_v1" "deployment_2048" {
   metadata {
     name      = "deployment-2048"
-    namespace = kubernetes_namespace.game_2048.metadata[0].name
+    namespace = kubernetes_namespace_v1.game_2048.metadata[0].name
   }
 
   spec {
@@ -58,10 +58,10 @@ resource "kubernetes_deployment" "deployment_2048" {
   }
 }
 
-resource "kubernetes_service" "service_2048" {
+resource "kubernetes_service_v1" "service_2048" {
   metadata {
     name      = "service-2048"
-    namespace = kubernetes_namespace.game_2048.metadata[0].name
+    namespace = kubernetes_namespace_v1.game_2048.metadata[0].name
   }
 
   spec {
@@ -82,7 +82,7 @@ resource "kubernetes_service" "service_2048" {
 resource "kubernetes_ingress_v1" "ingress_2048" {
   metadata {
     name      = "ingress-2048"
-    namespace = kubernetes_namespace.game_2048.metadata[0].name
+    namespace = kubernetes_namespace_v1.game_2048.metadata[0].name
 
     annotations = {
       "alb.ingress.kubernetes.io/scheme"      = "internet-facing"
@@ -101,7 +101,7 @@ resource "kubernetes_ingress_v1" "ingress_2048" {
 
           backend {
             service {
-              name = kubernetes_service.service_2048.metadata[0].name
+              name = kubernetes_service_v1.service_2048.metadata[0].name
               port {
                 number = 80
               }

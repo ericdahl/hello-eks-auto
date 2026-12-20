@@ -2,7 +2,7 @@ provider "kubernetes" {
   config_path = "~/.kube/config"
 }
 
-resource "kubernetes_deployment" "kuar" {
+resource "kubernetes_deployment_v1" "kuar" {
   metadata {
     name = "kuar"
   }

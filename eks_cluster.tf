@@ -6,7 +6,7 @@ resource "aws_eks_cluster" "default" {
   }
 
   role_arn = aws_iam_role.cluster.arn
-  version  = "1.31"
+  version  = "1.37"
 
   compute_config {
     enabled       = true
