@@ -25,7 +25,7 @@ resource "aws_subnet" "public" {
   map_public_ip_on_launch = true
 
   tags = {
-    Name = "${aws_vpc.default.cidr_block}-public"
+    Name                     = "${aws_vpc.default.cidr_block}-public"
     "kubernetes.io/role/elb" = 1
     # custom tag used by optional demo nodeclass
     "kubernetes.io/role" = "node"

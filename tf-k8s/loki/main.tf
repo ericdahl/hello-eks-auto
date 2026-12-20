@@ -21,7 +21,7 @@ resource "kubernetes_stateful_set" "loki" {
   }
 
   spec {
-    replicas = 1
+    replicas     = 1
     service_name = "loki-headless"
 
     selector {
@@ -46,7 +46,7 @@ resource "kubernetes_stateful_set" "loki" {
 
       spec {
         service_account_name = "loki"
-        containers {
+        container {
           name  = "loki"
           image = "grafana/loki:3.3.2"
 
@@ -54,7 +54,7 @@ resource "kubernetes_stateful_set" "loki" {
             "-config.file=/etc/loki/loki.yaml"
           ]
 
-          ports {
+          port {
             name           = "http-metrics"
             container_port = 3100
             protocol       = "TCP"
@@ -70,26 +70,26 @@ resource "kubernetes_stateful_set" "loki" {
             timeout_seconds       = 1
           }
 
-          volume_mounts {
+          volume_mount {
             name       = "config"
             mount_path = "/etc/loki"
           }
 
-          volume_mounts {
+          volume_mount {
             name       = "storage"
             mount_path = "/data"
           }
         }
 
-        volumes {
+        volume {
           name = "config"
           secret {
             secret_name = "loki"
           }
         }
 
-        volumes {
-          name     = "storage"
+        volume {
+          name = "storage"
           empty_dir {}
         }
       }
@@ -114,7 +114,7 @@ resource "kubernetes_stateful_set" "loki" {
 #       release = "loki"
 #     }
 #
-#     ports {
+#     port {
 #       name       = "http-metrics"
 #       port       = 3100
 #       target_port = "http-metrics"
@@ -152,7 +152,7 @@ resource "kubernetes_stateful_set" "loki" {
 #
 #       spec {
 #         service_account_name = "loki-promtail"
-#         containers {
+#         container {
 #           name  = "promtail"
 #           image = "grafana/promtail:2.9.3"
 #
@@ -160,32 +160,32 @@ resource "kubernetes_stateful_set" "loki" {
 #             "-config.file=/etc/promtail/promtail.yaml"
 #           ]
 #
-#           ports {
+#           port {
 #             name           = "http-metrics"
 #             container_port = 3101
 #             protocol       = "TCP"
 #           }
 #
-#           volume_mounts {
+#           volume_mount {
 #             name       = "config"
 #             mount_path = "/etc/promtail"
 #           }
 #
-#           volume_mounts {
+#           volume_mount {
 #             name       = "pods"
 #             mount_path = "/var/log/pods"
 #             read_only  = true
 #           }
 #         }
 #
-#         volumes {
+#         volume {
 #           name = "config"
 #           secret {
 #             secret_name = "loki-promtail"
 #           }
 #         }
 #
-#         volumes {
+#         volume {
 #           name = "pods"
 #           host_path {
 #             path = "/var/log/pods"
