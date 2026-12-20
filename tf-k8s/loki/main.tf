@@ -3,17 +3,17 @@ provider "kubernetes" {
 }
 
 # Namespace
-resource "kubernetes_namespace" "loki" {
+resource "kubernetes_namespace_v1" "loki" {
   metadata {
     name = "loki"
   }
 }
 
 # Loki StatefulSet
-resource "kubernetes_stateful_set" "loki" {
+resource "kubernetes_stateful_set_v1" "loki" {
   metadata {
     name      = "loki"
-    namespace = kubernetes_namespace.loki.metadata[0].name
+    namespace = kubernetes_namespace_v1.loki.metadata[0].name
     labels = {
       app     = "loki"
       release = "loki"
