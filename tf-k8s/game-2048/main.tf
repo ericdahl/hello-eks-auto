@@ -45,8 +45,8 @@ resource "kubernetes_deployment" "deployment_2048" {
 
       spec {
         container {
-          name  = "app-2048"
-          image = "public.ecr.aws/l6m2t8p7/docker-2048:latest"
+          name              = "app-2048"
+          image             = "public.ecr.aws/l6m2t8p7/docker-2048:latest"
           image_pull_policy = "Always"
 
           port {
@@ -85,7 +85,7 @@ resource "kubernetes_ingress_v1" "ingress_2048" {
     namespace = kubernetes_namespace.game_2048.metadata[0].name
 
     annotations = {
-      "alb.ingress.kubernetes.io/scheme"       = "internet-facing"
+      "alb.ingress.kubernetes.io/scheme"      = "internet-facing"
       "alb.ingress.kubernetes.io/target-type" = "ip"
     }
   }
